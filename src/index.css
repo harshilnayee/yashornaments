@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy-950: #0d0c0b;
+  --color-navy-900: #141312;
+  --color-navy-800: #1e1c1a;
+  --color-navy-700: #2a2724;
+  --color-ivory-50: #fcfbfa;
+  --color-ivory-100: #f7f4ed;
+  --color-ivory-200: #ebe6da;
+  --color-ivory-300: #ded7c7;
+  --color-gold-50: #faf6eb;
+  --color-gold-100: #f1e6cc;
+  --color-gold-200: #e2d1a9;
+  --color-gold-300: #d3bb87;
+  --color-gold-400: #c5a059;
+  --color-gold-500: #b68d40;
+  --color-gold-600: #96712e;
+  --color-ink: #1c1b18;
+  --color-ink-muted: #706c63;
+  --font-display: 'Bodoni Moda', 'Georgia', serif;
+  --font-body: 'Karla', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory-50 text-ink antialiased;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    /* Soft liquid ambient lighting in the background */
+    background-image: radial-gradient(at 0% 0%, rgba(241, 230, 204, 0.15) 0px, transparent 50%),
+                      radial-gradient(at 100% 100%, rgba(197, 160, 89, 0.08) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-gold-300/30 text-ink;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .section-light {
+    @apply text-ink;
+  }
+
+  .section-dark {
+    @apply bg-navy-900 text-ivory-100;
+  }
+
+  .section-padding {
+    @apply px-6 py-24 sm:px-12 sm:py-28 lg:px-20 lg:py-32;
+  }
+
+  .gold-line {
+    @apply h-[1px] w-12 bg-gold-400/40;
+  }
+
+  .image-mat {
+    @apply bg-ivory-50 p-1.5 border border-ivory-200/50 shadow-[0_12px_30px_rgba(28,27,24,0.03)];
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Liquid Gold Shine Text Effect */
+  .gold-shine-text {
+    background: linear-gradient(to right, #b68d40 20%, #e2d1a9 40%, #faf6eb 50%, #e2d1a9 60%, #b68d40 80%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 5s linear infinite;
+  }
+
+  /* Vertical text layout */
+  .text-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+
+
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
