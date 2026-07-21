@@ -26,7 +26,7 @@ export function Hero() {
   const [srcA, setSrcA] = useState(REEL_VIDEOS[0])
   const [srcB, setSrcB] = useState(REEL_VIDEOS[1])
 
-  const transitionTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const transitionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const timer = setTimeout(() => {

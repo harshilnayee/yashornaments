@@ -1,5 +1,5 @@
 import { BRAND, PRIMARY_PHONE, SOCIAL, ADDRESS, getTelLink, getWhatsAppLink } from '../data/constants'
-import { BUSINESS_HOURS, isBusinessOpen } from '../utils/businessHours'
+import { isBusinessOpen } from '../utils/businessHours'
 import { PhoneIcon, WhatsAppIcon, InstagramIcon, FacebookIcon, MapPinIcon } from './icons/Icons'
 
 const whatsappMessage = 'Hello Yash Ornaments, I would like to inquire about your gold jewellery.'
